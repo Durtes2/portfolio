@@ -1,0 +1,157 @@
+.case-header {
+  position: absolute;
+  z-index: 2;
+  inset: 35px max(40px, calc((100% - 1200px) / 2)) auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  pointer-events: none;
+}
+
+.case-cat {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  justify-self: start;
+  border-radius: 12px;
+  pointer-events: auto;
+}
+
+.case-cat-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 841 / 629;
+  overflow: hidden;
+}
+
+/* The source includes a full artboard. Crop to the bounds of its main mark. */
+.case-cat-art img {
+  position: absolute;
+  top: -38%;
+  left: -21.28%;
+  width: 142.69%;
+  max-width: none;
+  filter: invert(1) contrast(1.15);
+}
+
+/* Cover the eyes printed on the source so they can be positioned independently. */
+.case-cat-art::after {
+  content: "";
+  position: absolute;
+  top: 64%;
+  left: 43.5%;
+  width: 45.7%;
+  height: 16.5%;
+  background: #fff;
+}
+
+.case-cat-eyes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  translate: var(--cat-look-x, 0) var(--cat-look-y, 0);
+}
+
+.case-cat-eyes span {
+  position: absolute;
+  top: 65%;
+  left: 44%;
+  width: 22%;
+  height: 14.6%;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: #000;
+}
+
+.case-cat-eyes span + span {
+  left: 70%;
+  width: 18.3%;
+  height: 12%;
+}
+
+.case-type {
+  grid-column: 2;
+  display: inline-flex;
+  min-height: 35px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 58px;
+  padding: 6px 13px;
+  border-radius: 18px;
+  background: #171719;
+  color: #fbfbfc;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+}
+
+.case-type::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff790a;
+}
+
+.case-work {
+  grid-column: 3;
+  justify-self: end;
+  min-width: 106px;
+  height: 40px;
+  margin-top: 7px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 24px;
+  background: #e9eeff;
+  color: #080808;
+  opacity: 1;
+  font: 500 13px/16px "Wix Madefor Display", Arial, sans-serif;
+  pointer-events: auto;
+}
+
+.project-case .case-hero-like {
+  top: auto;
+  right: max(40px, calc((100% - 1200px) / 2));
+  bottom: 24px;
+  background: #0c0c0c;
+}
+
+[data-case-contents] a[aria-current="location"] {
+  color: #fff;
+  font-weight: 600;
+}
+
+.case-page-memoria .toc a:not([aria-current="location"]):hover {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+@media (max-width: 850px) {
+  .case-header { inset: 25px 20px auto; }
+  .project-case .case-hero-like { right: 20px; }
+}
+
+@media (max-width: 600px) {
+  .case-header { top: 20px; }
+  .case-type { margin-top: 62px; }
+  .nit-case .case-hero { padding-top: 145px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-cat-eyes { translate: none; }
+}
+
+[data-case-contents] a {
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+[data-case-contents] a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-case-contents] a { transition: none; }
+}
